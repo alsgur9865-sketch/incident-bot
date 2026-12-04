@@ -10,7 +10,11 @@
 [![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)](https://streamlit.io/)
 [![Discord](https://img.shields.io/badge/Discord-Bot-5865F2)](https://discord.com/)
 
-![Incident Response Bot dashboard — live operation](01-state-normal.png)
+![Incident Response Bot dashboard — local demo](01-state-normal.png)
+
+> **Demo availability:** This repository provides a reproducible local demo, not a
+> publicly hosted service. Start the API and dashboard locally to run the chaos
+> scenarios below.
 
 > The control dashboard color-codes every response by **source** (🟢 live · 🟡 cache · 🔴 graceful) and keeps the headline **`user_dropped`** metric front and center.
 
@@ -94,7 +98,7 @@ From the **TrueFoundry Resilient Agents Challenge** brief:
 - **Logs** (mock, deterministic): `logs_tail`
 - LLM chooses which tools to combine based on the user's incident description.
 
-### 🌪 Chaos Toggle (live demo)
+### 🌪 Chaos Toggle (local interactive demo)
 - `POST /chaos/toggle` flips `CHAOS_MODE` env var at runtime.
 - No server restart needed — `_check_chaos()` reads `os.getenv` per request.
 - Streamlit/Discord buttons trigger it for one-click "kill the AI" demos.
@@ -168,7 +172,7 @@ powershell -ExecutionPolicy Bypass -File .\bot.ps1
 
 ### Verify
 ```powershell
-# Automated 6-step verification
+# Automated 7-step local smoke check
 powershell -ExecutionPolicy Bypass -File .\verify.ps1
 ```
 
@@ -265,7 +269,7 @@ incident-bot/
 ├── start.ps1                    server launcher
 ├── dashboard.ps1                Streamlit launcher
 ├── bot.ps1                      Discord bot launcher
-├── verify.ps1                   automated 6-step verification
+├── verify.ps1                   automated 7-step local smoke check
 ├── dashboard.py                 Streamlit dashboard
 ├── cache/                       SQLite cache (gitignored)
 └── src/
