@@ -53,6 +53,8 @@ Show-Step "STEP 2 - Normal request" {
     $body = @{ message = "check sentry errors and logs in api-gateway" } | ConvertTo-Json -Compress
     $response = Invoke-RestMethod -Uri "$base/chat/tools" -Method Post -ContentType "application/json" -Body $body -TimeoutSec 60
     Assert-Condition (-not [string]::IsNullOrWhiteSpace([string]$response.reply)) "Normal request returned an empty reply."
+    Assert-Condition ($response.source -eq "live") "Normal request did not use the live gateway; received '$($response.source)'."
+    Assert-Condition (@($response.tool_calls_made).Count -gt 0) "Normal request did not call any diagnostic tools."
     $response | ConvertTo-Json -Depth 10
 }
 
